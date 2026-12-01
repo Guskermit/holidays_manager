@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import Link from "next/link";
-import { FolderKanbanIcon, CalendarDaysIcon, LayoutListIcon, CheckCircle2Icon, ClockIcon, SunIcon, UsersIcon, ClipboardListIcon, BrainIcon, SearchIcon, TrendingUpIcon, SettingsIcon, BarChart2Icon, BookOpenIcon, TimerIcon, CalendarIcon, BotIcon, BellIcon, BriefcaseIcon, UserCheckIcon } from "lucide-react";
+import { FolderKanbanIcon, CalendarDaysIcon, LayoutListIcon, CheckCircle2Icon, ClockIcon, SunIcon, UsersIcon, ClipboardListIcon, BrainIcon, SearchIcon, TrendingUpIcon, SettingsIcon, BarChart2Icon, BookOpenIcon, TimerIcon, CalendarIcon, BotIcon, BellIcon, BriefcaseIcon, UserCheckIcon, UserIcon } from "lucide-react";
 import { strings } from "@/lib/strings";
 import { getEffectiveEmployee } from "@/lib/impersonation";
 import { ImpersonationSelector } from "@/components/impersonation-selector";
@@ -300,6 +300,28 @@ export default async function ProtectedPage({
 
       {/* ── Notificaciones pendientes ───────────────────── */}
       <NotificationDashboard />
+
+      {/* ── Perfil ──────────────────────────────────────── */}
+      <div className="flex flex-col gap-4">
+        <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">
+          {strings.dashboard.profileSectionTitle}
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <Link
+            href="/main/profile"
+            className="group flex flex-col gap-4 rounded-xl border p-6 hover:bg-accent hover:border-sky-500 transition-colors"
+          >
+            <div className="flex items-center justify-center size-12 rounded-lg bg-sky-500/10 text-sky-600 group-hover:bg-sky-600 group-hover:text-white transition-colors">
+              <UserIcon className="size-6" />
+            </div>
+            <div className="flex flex-col gap-1">
+              <h2 className="text-lg font-semibold">{strings.dashboard.cardProfile}</h2>
+              <p className="text-sm text-muted-foreground">{strings.dashboard.cardProfileDesc}</p>
+            </div>
+            <span className="text-sm text-sky-600 font-medium group-hover:underline">{strings.dashboard.cardProfileLink}</span>
+          </Link>
+        </div>
+      </div>
 
       {/* ── Vacaciones ──────────────────────────────────── */}
       <div className="flex flex-col gap-4">

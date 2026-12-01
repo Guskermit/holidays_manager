@@ -2,7 +2,7 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
-import { getCategoryDays, CATEGORIES } from "@/lib/categories";
+import { getCategoryDays, CATEGORIES, GRADES, supportsGrade } from "@/lib/categories";
 
 export async function updateEmployee(
   employeeId: string,
@@ -39,6 +39,8 @@ export async function updateEmployee(
   const office           = (formData.get("office")            as string)?.trim();
   const role             = (formData.get("role")              as string)?.trim();
   const category         = (formData.get("category")          as string)?.trim();
+  const gradeRaw         = (formData.get("grade")             as string | null)?.trim();
+  const parsedGrade      = gradeRaw ? parseInt(gradeRaw, 10) : null;
   const company          = (formData.get("company")           as string | null)?.trim() || null;
   const costRaw          = (formData.get("cost_per_hour")     as string)?.trim();
   const costPerHour      = costRaw !== "" && costRaw != null ? parseFloat(costRaw) : null;
@@ -63,6 +65,14 @@ export async function updateEmployee(
     return { error: "Company is required for external employees" };
   }
 
+  let grade: number | null = null;
+  if (supportsGrade(category) && parsedGrade != null) {
+    if (!(GRADES as readonly number[]).includes(parsedGrade)) {
+      return { error: "Invalid grade" };
+    }
+    grade = parsedGrade;
+  }
+
   const { error } = await supabase
     .from("employees")
     .update({
@@ -70,6 +80,7 @@ export async function updateEmployee(
       office,
       role,
       category,
+      grade,
       company: category === "Externo" ? company : null,
       cost_per_hour: costPerHour,
       weekly_hours: weeklyHours,

@@ -16,7 +16,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { OFFICE_LABELS, type Office } from "@/lib/holidays";
-import { CATEGORIES, CATEGORY_LABELS, COMPANIES, type Category } from "@/lib/categories";
+import { CATEGORIES, CATEGORY_LABELS, COMPANIES, GRADES, supportsGrade, type Category } from "@/lib/categories";
 import { strings } from "@/lib/strings";
 
 export function SignUpForm({
@@ -27,6 +27,7 @@ export function SignUpForm({
   const [email, setEmail] = useState("");
   const [office, setOffice] = useState<Office>("madrid");
   const [category, setCategory] = useState<Category>("Staff");
+  const [grade, setGrade] = useState<number | null>(null);
   const [company, setCompany] = useState("");
   const [password, setPassword] = useState("");
   const [repeatPassword, setRepeatPassword] = useState("");
@@ -70,6 +71,7 @@ export function SignUpForm({
             full_name: fullName,
             office,
             category,
+            grade: supportsGrade(category) ? grade : null,
             company: category === "Externo" ? company : null,
           },
         },
@@ -142,7 +144,11 @@ export function SignUpForm({
                     <button
                       key={c}
                       type="button"
-                      onClick={() => { setCategory(c); if (c !== "Externo") setCompany(""); }}
+                      onClick={() => {
+                        setCategory(c);
+                        if (c !== "Externo") setCompany("");
+                        if (!supportsGrade(c)) setGrade(null);
+                      }}
                       className={cn(
                         "px-3 py-1.5 rounded-full text-sm border transition-colors",
                         category === c
@@ -155,6 +161,28 @@ export function SignUpForm({
                   ))}
                 </div>
               </div>
+              {supportsGrade(category) && (
+                <div className="grid gap-2">
+                  <Label>{strings.auth.signUp.gradeLabel}</Label>
+                  <div className="flex flex-wrap gap-2">
+                    {GRADES.map((g) => (
+                      <button
+                        key={g}
+                        type="button"
+                        onClick={() => setGrade(grade === g ? null : g)}
+                        className={cn(
+                          "px-3 py-1.5 rounded-full text-sm border transition-colors",
+                          grade === g
+                            ? "bg-primary text-primary-foreground border-primary"
+                            : "border-input hover:bg-accent"
+                        )}
+                      >
+                        {strings.employees.formGradeValue(g)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
               {category === "Externo" && (
                 <div className="grid gap-2">
                   <Label>{strings.auth.signUp.companyLabel}</Label>

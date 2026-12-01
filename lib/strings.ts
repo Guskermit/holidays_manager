@@ -27,6 +27,7 @@ export const strings = {
   // ── Navigation ─────────────────────────────────────────────
   nav: {
     brand:          "Vacaciones Digital Team",
+    myProfile:      "Mi perfil",
   },
 
   // ── Auth ───────────────────────────────────────────────────
@@ -52,6 +53,7 @@ export const strings = {
       emailPlaceholder:   "m@example.com",
       officeLabel:        "Office",
       categoryLabel:      "Category",
+      gradeLabel:         "Grado",
       companyLabel:       "Company",
       companyRequired:    "Please select a company.",
       passwordLabel:      "Password",
@@ -149,6 +151,10 @@ export const strings = {
     cardOverviewLink:       "Go to Overview →",
     cardTeamOverview:       "Team vacations",
     cardTeamOverviewDesc:   "Calendar view of your client colleagues' vacations.",
+    profileSectionTitle:    "Perfil",
+    cardProfile:            "Mi perfil",
+    cardProfileDesc:        "Consulta y edita tus datos personales, oficina, categoría y grado.",
+    cardProfileLink:        "Ir a Mi perfil →",
   },
 
   // ── Employees ──────────────────────────────────────────────
@@ -158,6 +164,7 @@ export const strings = {
     colName:              "Name",
     colEmail:             "Email",
     colOffice:            "Office",
+    colCategory:          "Categoría",
     colRole:              "Role",
     colJoined:            "Joined",
     empty:                "No employees found.",
@@ -169,6 +176,8 @@ export const strings = {
     formOfficeLabel:      "Office",
     formRoleLabel:        "Role",
     formCategoryLabel:    "Category",
+    formGradeLabel:       "Grado",
+    formGradeValue:       (n: number) => `Grado ${n}`,
     formCompanyLabel:     "Company",
     formCostPerHourLabel: "Coste por hora (€)",
     formCostPerHourHint:  "Coste base que se cargará automáticamente al asignar este empleado a una oportunidad.",
@@ -182,6 +191,41 @@ export const strings = {
     badgeBaja:            "Baja",
     colExitDate:          "Fecha baja",
     inactiveMessage:      "Tu cuenta está marcada como baja. Si crees que es un error, contacta con un administrador.",
+    exportCsv:            "Descargar CSV",
+    csvColName:           "Nombre",
+    csvColEmail:          "Email",
+    csvColSkills:         "Skills",
+    csvColCategory:       "Categoría",
+    csvColLevel:          "Nivel",
+    csvColCompany:        "Empresa externa",
+    csvColHourlyRate:     "Precio hora",
+  },
+
+  // ── Profile (Mi perfil) ────────────────────────────────────
+  profile: {
+    pageTitle:            "Mi perfil",
+    pageSubtitle:         "Edita tus datos personales, oficina, categoría y grado.",
+    nameLabel:            "Nombre completo",
+    namePlaceholder:      "Tu nombre completo",
+    emailLabel:           "Email",
+    emailReadOnly:        "El email está gestionado por el sistema de autenticación y no se puede modificar aquí.",
+    officeLabel:          "Oficina",
+    categoryLabel:        "Categoría",
+    categoryHint:         "Puedes elegir entre Staff, Senior, Manager o Senior Manager.",
+    currentCategoryLabel: "Categoría actual:",
+    gradeLabel:           "Grado",
+    gradeHint:            "Dentro de cada categoría hay 4 grados, del 1 al 4.",
+    gradeOption:          (n: number) => `Grado ${n}`,
+    companyLabel:         "Empresa",
+    saved:                "Perfil actualizado correctamente.",
+    errorNameRequired:    "El nombre completo es obligatorio.",
+    errorInvalidOffice:   "La oficina seleccionada no es válida.",
+    errorInvalidCategory: "La categoría debe ser Staff, Senior, Manager o Senior Manager.",
+    errorInvalidGrade:    "Debes seleccionar un grado válido (del 1 al 4).",
+    externalReadOnlyTitle:"Perfil de empleado externo",
+    externalReadOnlyNotice: "Los empleados externos no pueden editar sus datos personales, categoría ni grado. Si necesitas actualizar algún dato, contacta con un administrador.",
+    externalReadOnlyError:  "Los empleados externos no tienen permisos para editar su perfil.",
+    impersonatingNotice:  "Estás viendo este perfil en modo impersonación (solo lectura).",
   },
 
   // ── GitHub Copilot ────────────────────────────────────────

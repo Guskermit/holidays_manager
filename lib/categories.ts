@@ -1,6 +1,29 @@
 export const CATEGORIES = ["Staff", "Senior", "Manager", "Senior-Manager", "Externo", "Socio", "Intern"] as const;
 export type Category = (typeof CATEGORIES)[number];
 
+/** Categories that employees can select in "Mi perfil" and that have grades 1..4 */
+export const PROFILE_CATEGORIES = ["Staff", "Senior", "Manager", "Senior-Manager"] as const;
+export type ProfileCategory = (typeof PROFILE_CATEGORIES)[number];
+
+export const GRADES = [1, 2, 3, 4] as const;
+export type Grade = (typeof GRADES)[number];
+
+export function supportsGrade(category: string | null | undefined): boolean {
+  return (PROFILE_CATEGORIES as readonly string[]).includes(category ?? "");
+}
+
+export function formatCategoryWithGrade(
+  category: string | null | undefined,
+  grade: number | null | undefined
+): string {
+  if (!category) return "—";
+  const label = CATEGORY_LABELS[category as Category] ?? category;
+  if (supportsGrade(category) && grade != null && grade >= 1 && grade <= 4) {
+    return `${label} ${grade}`;
+  }
+  return label;
+}
+
 /** Category display order for sorting employees by role */
 export const CATEGORY_SORT_ORDER: Record<string, number> = {
   "Senior-Manager": 0,

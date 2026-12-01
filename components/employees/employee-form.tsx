@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { OFFICE_LABELS, type Office } from "@/lib/holidays";
-import { CATEGORIES, CATEGORY_LABELS, COMPANIES, type Category } from "@/lib/categories";
+import { CATEGORIES, CATEGORY_LABELS, COMPANIES, GRADES, supportsGrade, type Category } from "@/lib/categories";
 import { strings } from "@/lib/strings";
 import { cn } from "@/lib/utils";
 import { updateEmployee } from "@/app/main/employees/actions";
@@ -19,6 +19,7 @@ type Props = {
     office: string;
     role: string;
     category: string;
+    grade: number | null;
     company: string | null;
     cost_per_hour: number | null;
     weekly_hours: number | null;
@@ -40,6 +41,9 @@ export function EmployeeForm({ employee }: Props) {
     (CATEGORIES as readonly string[]).includes(employee.category)
       ? (employee.category as Category)
       : "Staff"
+  );
+  const [selectedGrade, setSelectedGrade] = useState<number | null>(
+    supportsGrade(employee.category) ? employee.grade : null
   );
   const [selectedCompany, setSelectedCompany] = useState(employee.company ?? "");
   const [exitDate, setExitDate] = useState(employee.exit_date ?? "");
@@ -141,7 +145,11 @@ export function EmployeeForm({ employee }: Props) {
             <button
               key={c}
               type="button"
-              onClick={() => { setSelectedCategory(c); if (c !== "Externo") setSelectedCompany(""); }}
+              onClick={() => {
+                setSelectedCategory(c);
+                if (c !== "Externo") setSelectedCompany("");
+                if (!supportsGrade(c)) setSelectedGrade(null);
+              }}
               className={cn(
                 "px-4 py-2 rounded-full text-sm border transition-colors",
                 selectedCategory === c
@@ -155,6 +163,31 @@ export function EmployeeForm({ employee }: Props) {
         </div>
         <input type="hidden" name="category" value={selectedCategory} />
       </div>
+
+      {/* Grade (only for Staff, Senior, Manager, Senior-Manager) */}
+      {supportsGrade(selectedCategory) && (
+        <div className="grid gap-3">
+          <Label>{strings.employees.formGradeLabel}</Label>
+          <div className="flex flex-wrap gap-2">
+            {GRADES.map((g) => (
+              <button
+                key={g}
+                type="button"
+                onClick={() => setSelectedGrade(selectedGrade === g ? null : g)}
+                className={cn(
+                  "px-4 py-2 rounded-full text-sm border transition-colors",
+                  selectedGrade === g
+                    ? "bg-primary text-primary-foreground border-primary"
+                    : "border-input hover:bg-accent"
+                )}
+              >
+                {strings.employees.formGradeValue(g)}
+              </button>
+            ))}
+          </div>
+          <input type="hidden" name="grade" value={selectedGrade ?? ""} />
+        </div>
+      )}
 
       {/* Company (only for Externo) */}
       {selectedCategory === "Externo" && (
