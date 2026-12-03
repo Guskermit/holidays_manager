@@ -1,4 +1,18 @@
 services:
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: holidays_manager_tunnel
+    restart: unless-stopped
+    profiles:
+      - tunnel
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}
+    depends_on:
+      web:
+        condition: service_healthy
+    networks:
+      - app_net
   web:
     build:
       context: .
@@ -29,21 +43,6 @@ services:
       start_period: 15s
     networks:
       - app_net
-  cloudflared:
-    image: cloudflare/cloudflared:latest
-    container_name: holidays_manager_tunnel
-    restart: unless-stopped
-    profiles:
-      - tunnel
-    command: tunnel --no-autoupdate run
-    environment:
-      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}
-    depends_on:
-      web:
-        condition: service_healthy
-    networks:
-      - app_net
-
 networks:
   app_net:
     driver: bridge
