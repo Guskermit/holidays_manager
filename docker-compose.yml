@@ -29,9 +29,6 @@ services:
       start_period: 15s
     networks:
       - app_net
-
-  # Optional: expose safely to the internet without opening router ports.
-  # Start with: docker compose --profile tunnel --env-file .env.production up -d --build
   cloudflared:
     image: cloudflare/cloudflared:latest
     container_name: holidays_manager_tunnel
