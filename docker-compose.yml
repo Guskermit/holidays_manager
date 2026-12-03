@@ -14,7 +14,7 @@ services:
       # or leave 0.0.0.0 (default) to access from LAN while testing.
       - "${BIND_HOST:-0.0.0.0}:${APP_PORT:-3000}:3000"
     env_file:
-      - .env.production
+      - stack.env
     healthcheck:
       test:
         [
