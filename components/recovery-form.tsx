@@ -15,13 +15,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { strings } from "@/lib/strings";
-import { verifyRecoveryCode } from "@/app/auth/recovery/actions";
+import { resetPassword } from "@/app/auth/recovery/actions";
 
 export function RecoveryForm({
   className,
   ...props
 }: React.ComponentPropsWithoutRef<"div">) {
-  const [code, setCode] = useState("");
+  const [email, setEmail] = useState("");
+  const [token, setToken] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -29,14 +30,15 @@ export function RecoveryForm({
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
 
-  const handleVerify = async (e: React.FormEvent) => {
+  const handleReset = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     setError(null);
 
     try {
-      const result = await verifyRecoveryCode({
-        code: code.trim().toUpperCase(),
+      const result = await resetPassword({
+        email,
+        token: token.trim(),
         newPassword,
         confirmPassword,
       });
@@ -85,19 +87,30 @@ export function RecoveryForm({
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <form onSubmit={handleVerify}>
+            <form onSubmit={handleReset}>
               <div className="flex flex-col gap-6">
                 <div className="grid gap-2">
-                  <Label htmlFor="code">{strings.auth.recovery.codeLabel}</Label>
+                  <Label htmlFor="email">{strings.auth.recovery.emailLabel}</Label>
                   <Input
-                    id="code"
-                    type="text"
-                    placeholder={strings.auth.recovery.codePlaceholder}
+                    id="email"
+                    type="email"
+                    placeholder={strings.auth.recovery.emailPlaceholder}
                     required
-                    value={code}
-                    onChange={(e) => setCode(e.target.value)}
-                    maxLength={8}
-                    className="font-mono text-center tracking-widest uppercase"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    autoComplete="email"
+                  />
+                </div>
+                <div className="grid gap-2">
+                  <Label htmlFor="token">{strings.auth.recovery.tokenLabel}</Label>
+                  <Input
+                    id="token"
+                    type="text"
+                    placeholder={strings.auth.recovery.tokenPlaceholder}
+                    required
+                    value={token}
+                    onChange={(e) => setToken(e.target.value)}
+                    className="font-mono text-sm"
                     autoComplete="off"
                   />
                 </div>
@@ -111,6 +124,7 @@ export function RecoveryForm({
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     minLength={6}
+                    autoComplete="new-password"
                   />
                 </div>
                 <div className="grid gap-2">
@@ -123,6 +137,7 @@ export function RecoveryForm({
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     minLength={6}
+                    autoComplete="new-password"
                   />
                 </div>
                 {error && <p className="text-sm text-red-500">{error}</p>}

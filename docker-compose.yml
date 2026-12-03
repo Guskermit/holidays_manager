@@ -36,8 +36,11 @@ services:
       # Bind to 127.0.0.1 in production when using a host reverse proxy or tunnel,
       # or leave 0.0.0.0 (default) to access from LAN while testing.
       - "${BIND_HOST:-0.0.0.0}:${APP_PORT:-3000}:3000"
-    env_file:
-      - stack.env
+    environment:
+      - "IMPUTACIONES_API_TOKEN=${IMPUTACIONES_API_TOKEN:?Define IMPUTACIONES_API_TOKEN in the Portainer stack env vars or pass --env-file .env.production}"
+      - "SUPABASE_SERVICE_ROLE_KEY=${SUPABASE_SERVICE_ROLE_KEY:?Define SUPABASE_SERVICE_ROLE_KEY in the Portainer stack env vars or pass --env-file .env.production}"
+      - "SLACK_WEBHOOK_URL=${SLACK_WEBHOOK_URL:-}"
+      - "SLACK_WEBHOOK_ADMIN_URL=${SLACK_WEBHOOK_ADMIN_URL:-}"
     healthcheck:
       test:
         [

@@ -75,7 +75,7 @@ export function LoginForm({
                 <div className="flex items-center">
                   <Label htmlFor="password">{strings.auth.login.passwordLabel}</Label>
                   <Link
-                    href="/auth/forgot-password"
+                    href="/auth/recovery"
                     className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
                   >
                     {strings.auth.login.forgotPassword}
